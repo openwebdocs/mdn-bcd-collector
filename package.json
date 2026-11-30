@@ -82,7 +82,7 @@
     "@types/superagent": "^8.1.11",
     "@types/webidl2": "^24.4.4",
     "@types/yargs": "^17.0.35",
-    "@webref/css": "8.8.0",
+    "@webref/css": "8.8.1",
     "@webref/elements": "^2.9.2",
     "@webref/idl": "3.88.0",
     "css-tree": "^3.2.1",
