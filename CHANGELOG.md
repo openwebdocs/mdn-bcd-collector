@@ -4,6 +4,10 @@
 
 Released December 3, 2026
 
+### Notable Changes
+
+You can now collect compatibility data for features behind flags. To do this, you can enter them in the form in the front-end, enable the flag in the browser you are collecting compat for, and the results files will contain the information. The `update-bcd` script can now also pick up the information from the new results files and BCD will be updated accordingly (assuming a few things, like only updating BCD when there is no default or preview support already).
+
 ### Test Changes
 
 #### Added
