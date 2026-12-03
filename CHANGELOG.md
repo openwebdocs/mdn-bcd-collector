@@ -1,5 +1,353 @@
 # mdn-bcd-collector Changelog
 
+## v10.21.5
+
+Released November 27, 2026
+
+### Test Changes
+
+#### Added
+
+- api.HTMLElement.htmlCustomElementRegistry
+- api.HTMLElement.overscrollArea
+- api.HTMLElement.overscrollContainer
+- api.ModelContext.waitForToolsUntil
+- api.OverscrollEvent
+- api.ShadowRoot.slotAssignment.named
+- api.ShadowRoot.slotAssignment.manual
+- css.properties.align-items.anchor-origin
+- css.properties.align-self.anchor-origin
+- css.properties.environment
+- css.properties.environment-intensity
+- css.properties.environment-map
+- css.properties.environment-rotate
+- css.properties.front-limit
+- css.properties.inset-back
+- css.properties.inset-bottom
+- css.properties.inset-front
+- css.properties.inset-left
+- css.properties.inset-right
+- css.properties.inset-top
+- css.properties.justify-items.anchor-origin
+- css.properties.justify-self.anchor-origin
+- css.properties.overscroll-container-type
+- css.properties.place-items.anchor-origin
+- css.properties.place-items.front
+- css.properties.place-items.back
+- css.properties.place-self.anchor-origin
+- css.properties.place-self.front
+- css.properties.place-self.back
+- css.properties.portal-action
+- css.properties.portal-stage
+- css.properties.portal-transform
+- css.properties.position.spatial-absolute
+- css.properties.position-area.front
+- css.properties.position-area.back
+- css.properties.position-area.span-front
+- css.properties.position-area.span-back
+- css.properties.position-area.origin
+- css.properties.position-context
+- css.properties.spatial
+- css.properties.z-align-items
+- css.properties.z-align-self
+- css.selectors.overscroll-backdrop
+- css.selectors.overscroll-closed
+- css.selectors.overscroll-open
+- css.at-rules.environment-map
+- css.at-rules.media.front-limit
+- javascript.builtins.Promise.isPromise
+
+#### Removed
+
+- api.PushSubscription.subscriptionId
+- api.ShadowRoot.slotAssignment.named_value
+- api.ShadowRoot.slotAssignment.manual_value
+
+### Commits
+
+- build(deps-dev): bump eslint-plugin-jsdoc from 65.5.6 to 65.5.7 in the dev group ([#3545](https://github.com/openwebdocs/mdn-bcd-collector/pull/3545))
+- build(deps): bump the data group with 3 updates ([#3544](https://github.com/openwebdocs/mdn-bcd-collector/pull/3544))
+- Add Promise.isPromise ([#3543](https://github.com/openwebdocs/mdn-bcd-collector/pull/3543))
+- Rename keys for ShadowRoot.slotAssignment ([#3542](https://github.com/openwebdocs/mdn-bcd-collector/pull/3542))
+- Remove PushSubscription.subscriptionId ([#3541](https://github.com/openwebdocs/mdn-bcd-collector/pull/3541))
+- build(deps-dev): bump the dev group with 3 updates ([#3540](https://github.com/openwebdocs/mdn-bcd-collector/pull/3540))
+- build(deps): bump zizmorcore/zizmor-action from 0.8.1 to 0.9.2 ([#3539](https://github.com/openwebdocs/mdn-bcd-collector/pull/3539))
+- build(deps-dev): bump the dev group with 2 updates ([#3536](https://github.com/openwebdocs/mdn-bcd-collector/pull/3536))
+- build(deps-dev): bump the dev group with 2 updates ([#3535](https://github.com/openwebdocs/mdn-bcd-collector/pull/3535))
+
+### Statistics
+
+- Total BCD keys: 21223
+- Testable BCD keys: 17299 (81.51%)
+- Testable BCD keys not in Collector: 1948 (11.26%)
+- Total Collector keys: 17683
+- Collector keys in BCD: 15351 (86.81%)
+- Collector keys not in BCD: 2332 (13.19%)
+
+## v10.21.4
+
+Released November 23, 2026
+
+### Commits
+
+- Fix google-cloud-storage for 9.0.0 ([#3533](https://github.com/openwebdocs/mdn-bcd-collector/pull/3533))
+
+### Statistics
+
+- Total BCD keys: 21003
+- Testable BCD keys: 17080 (81.32%)
+- Testable BCD keys not in Collector: 1929 (11.29%)
+- Total Collector keys: 17586
+- Collector keys in BCD: 15151 (86.15%)
+- Collector keys not in BCD: 2435 (13.85%)
+
+## v10.21.3
+
+Released November 23, 2026
+
+### Test Changes
+
+#### Added
+
+- api.Alarms
+- api.AudioWorkletGlobalScope.performance
+- api.Browser
+- api.CharacterData.streamAfterHTML
+- api.CharacterData.streamAfterHTMLUnsafe
+- api.CharacterData.streamBeforeHTML
+- api.CharacterData.streamBeforeHTMLUnsafe
+- api.CharacterData.streamReplaceWithHTML
+- api.CharacterData.streamReplaceWithHTMLUnsafe
+- api.ContainerQueryList
+- api.DynamicsCompressorNode.makeupGain
+- api.Element.matchContainer
+- api.Element.streamAfterHTML
+- api.Element.streamAfterHTMLUnsafe
+- api.Element.streamAppendHTML
+- api.Element.streamAppendHTMLUnsafe
+- api.Element.streamBeforeHTML
+- api.Element.streamBeforeHTMLUnsafe
+- api.Element.streamHTML
+- api.Element.streamHTMLUnsafe
+- api.Element.streamPrependHTML
+- api.Element.streamPrependHTMLUnsafe
+- api.Element.streamReplaceWithHTML
+- api.Element.streamReplaceWithHTMLUnsafe
+- api.FontFace.sizeAdjust
+- api.FontFace.width
+- api.HTMLEmbedElement.hspace
+- api.HTMLEmbedElement.vspace
+- api.HTMLInputElement.switch
+- api.HTMLModelElement.autoplay
+- api.HTMLModelElement.crossOrigin
+- api.HTMLModelElement.height
+- api.HTMLModelElement.loop
+- api.HTMLModelElement.poster
+- api.HTMLModelElement.src
+- api.HTMLModelElement.width
+- api.Navigator.deviceMemory
+- api.NodeRange
+- api.OnAlarmEvent
+- api.PerformanceLongTaskTiming
+- api.RTCIceCandidatePairEvent.candidatePair
+- api.RTCRtpReceiver.csrcchange_event
+- api.RTCRtpReceiver.ssrcchange_event
+- api.ServiceWorkerGlobalScope.browser
+- api.ShadowRoot.streamAppendHTML
+- api.ShadowRoot.streamAppendHTMLUnsafe
+- api.ShadowRoot.streamHTML
+- api.ShadowRoot.streamHTMLUnsafe
+- api.ShadowRoot.streamPrependHTML
+- api.ShadowRoot.streamPrependHTMLUnsafe
+- api.TaskAttributionTiming
+- api.Tool
+- api.Window.browser
+- api.WorkerNavigator.deviceMemory
+- api.WorkletPerformance
+- css.properties.color-interpolation.in
+- css.properties.color-interpolation.srgb
+- css.properties.color-interpolation.srgb-linear
+- css.properties.color-interpolation.display-p3
+- css.properties.color-interpolation.display-p3-linear
+- css.properties.color-interpolation.a98-rgb
+- css.properties.color-interpolation.prophoto-rgb
+- css.properties.color-interpolation.rec2020
+- css.properties.color-interpolation.lab
+- css.properties.color-interpolation.oklab
+- css.properties.color-interpolation.xyz
+- css.properties.color-interpolation.xyz-d50
+- css.properties.color-interpolation.xyz-d65
+- css.properties.color-interpolation.hsl
+- css.properties.color-interpolation.hwb
+- css.properties.color-interpolation.lch
+- css.properties.color-interpolation.oklch
+- css.properties.color-interpolation.shorter
+- css.properties.color-interpolation.longer
+- css.properties.color-interpolation.increasing
+- css.properties.color-interpolation.decreasing
+- css.properties.color-interpolation.hue
+- css.properties.outline-offset.inset
+- css.properties.text-autospace-size
+- css.properties.text-spacing.space-start
+- css.properties.text-spacing.trim-adjacent
+- css.properties.text-spacing.space-adjacent
+- css.properties.text-spacing.trim-end
+- css.properties.text-spacing.space-end
+- css.properties.text-spacing.allow-end
+- css.properties.text-spacing-trim.space-start
+- css.properties.text-spacing-trim.trim-adjacent
+- css.properties.text-spacing-trim.space-adjacent
+- css.properties.text-spacing-trim.trim-end
+- css.properties.text-spacing-trim.space-end
+- css.properties.text-spacing-trim.allow-end
+- css.at-rules.media.prefers-bold-text
+
+#### Removed
+
+- api.AbstractRange.endContainer
+- api.AbstractRange.startContainer
+- api.FontFace.stretch
+- api.Gamepad.hand
+- api.Gamepad.hapticActuators
+- api.Gamepad.pose
+- api.GamepadHapticActuator.pulse
+- api.GamepadPose
+- api.RTCIceCandidatePairEvent.local
+- api.RTCIceCandidatePairEvent.remote
+- api.RTCRtpTransceiver.rtpHeaderEncryptionNegotiated
+- css.properties.-webkit-hyphenate-limit-lines
+- css.properties.quotes.bikeshed-this
+- css.properties.text-spacing.normal
+- css.properties.text-spacing-trim.normal
+- css.at-rules.-moz-document
+
+### Commits
+
+- build(deps-dev): bump the dev group with 3 updates ([#3531](https://github.com/openwebdocs/mdn-bcd-collector/pull/3531))
+- build(deps-dev): bump the data group with 2 updates ([#3530](https://github.com/openwebdocs/mdn-bcd-collector/pull/3530))
+- build(deps): bump @mdn/browser-compat-data from 8.1.9 to 8.1.10 in the data group ([#3529](https://github.com/openwebdocs/mdn-bcd-collector/pull/3529))
+- Remove -webkit-hyphenate-limit-lines CSS property ([#3528](https://github.com/openwebdocs/mdn-bcd-collector/pull/3528))
+- build(deps-dev): bump eslint-plugin-jsdoc from 65.4.12 to 65.5.0 in the dev group ([#3527](https://github.com/openwebdocs/mdn-bcd-collector/pull/3527))
+- build(deps-dev): bump the dev group with 3 updates ([#3526](https://github.com/openwebdocs/mdn-bcd-collector/pull/3526))
+- build(deps-dev): bump the dev group with 3 updates ([#3525](https://github.com/openwebdocs/mdn-bcd-collector/pull/3525))
+- build(deps-dev): bump the dev group with 3 updates ([#3524](https://github.com/openwebdocs/mdn-bcd-collector/pull/3524))
+- build(deps-dev): bump the data group with 2 updates ([#3522](https://github.com/openwebdocs/mdn-bcd-collector/pull/3522))
+- build(deps-dev): bump eslint-plugin-jsdoc from 65.4.5 to 65.4.6 in the dev group ([#3523](https://github.com/openwebdocs/mdn-bcd-collector/pull/3523))
+- Remove -moz-document at-rule ([#3521](https://github.com/openwebdocs/mdn-bcd-collector/pull/3521))
+- build(deps): bump @google-cloud/storage from 8.4.0 to 9.0.0 in the dev group ([#3520](https://github.com/openwebdocs/mdn-bcd-collector/pull/3520))
+- Add outline-offset: inset ([#3519](https://github.com/openwebdocs/mdn-bcd-collector/pull/3519))
+
+### Statistics
+
+- Total BCD keys: 21003
+- Testable BCD keys: 17080 (81.32%)
+- Testable BCD keys not in Collector: 1929 (11.29%)
+- Total Collector keys: 17586
+- Collector keys in BCD: 15151 (86.15%)
+- Collector keys not in BCD: 2435 (13.85%)
+
+## v10.21.2
+
+Released November 12, 2026
+
+### Test Changes
+
+#### Added
+
+- api.MediaStreamTrack.applyConstraints.aspectRatio_constraint
+- api.MediaStreamTrack.applyConstraints.autoGainControl_constraint
+- api.MediaStreamTrack.applyConstraints.backgroundBlur_constraint
+- api.MediaStreamTrack.applyConstraints.channelCount_constraint
+- api.MediaStreamTrack.applyConstraints.cursor_constraint
+- api.MediaStreamTrack.applyConstraints.deviceId_constraint
+- api.MediaStreamTrack.applyConstraints.displaySurface_constraint
+- api.MediaStreamTrack.applyConstraints.echoCancellation_constraint
+- api.MediaStreamTrack.applyConstraints.facingMode_constraint
+- api.MediaStreamTrack.applyConstraints.frameRate_constraint
+- api.MediaStreamTrack.applyConstraints.groupId_constraint
+- api.MediaStreamTrack.applyConstraints.height_constraint
+- api.MediaStreamTrack.applyConstraints.latency_constraint
+- api.MediaStreamTrack.applyConstraints.logicalSurface_constraint
+- api.MediaStreamTrack.applyConstraints.noiseSuppression_constraint
+- api.MediaStreamTrack.applyConstraints.resizeMode_constraint
+- api.MediaStreamTrack.applyConstraints.restrictOwnAudio_constraint
+- api.MediaStreamTrack.applyConstraints.sampleRate_constraint
+- api.MediaStreamTrack.applyConstraints.sampleSize_constraint
+- api.MediaStreamTrack.applyConstraints.screenPixelRatio_constraint
+- api.MediaStreamTrack.applyConstraints.suppressLocalAudioPlayback_constraint
+- api.MediaStreamTrack.applyConstraints.volume_constraint
+- api.MediaStreamTrack.applyConstraints.width_constraint
+- api.PerformanceObserver.observe.options_parameter.type
+- api.PerformanceObserver.observe.options_parameter.buffered
+- api.ShadowRoot.slotAssignment.named_value
+- api.ShadowRoot.slotAssignment.manual_value
+- api.WGSLLanguageFeatures.extension_atomic_vec2u_min_max
+- api.WGSLLanguageFeatures.extension_buffer_view
+- api.WGSLLanguageFeatures.extension_fragment_depth
+- api.WGSLLanguageFeatures.extension_immediate_address_space
+- api.WGSLLanguageFeatures.extension_linear_indexing
+- api.WGSLLanguageFeatures.extension_packed_4x8_integer_dot_product
+- api.WGSLLanguageFeatures.extension_pointer_composite_access
+- api.WGSLLanguageFeatures.extension_readonly_and_readwrite_storage_textures
+- api.WGSLLanguageFeatures.extension_subgroup_id
+- api.WGSLLanguageFeatures.extension_subgroup_uniformity
+- api.WGSLLanguageFeatures.extension_swizzle_assignment
+- api.WGSLLanguageFeatures.extension_texture_and_sampler_let
+- api.WGSLLanguageFeatures.extension_texture_formats_tier1
+- api.WGSLLanguageFeatures.extension_uniform_buffer_standard_layout
+- api.WGSLLanguageFeatures.extension_unrestricted_pointer_parameters
+- css.properties.overflow.overlay
+- css.properties.overflow-x.overlay
+- css.properties.overflow-y.overlay
+- webassembly.sourcePhaseImports
+
+#### Changed
+
+- api.MediaStreamTrack.applyConstraints
+- api.PerformanceObserver.observe
+- api.WGSLLanguageFeatures
+- javascript.builtins.Iterator.Iterator
+
+### Commits
+
+- build(deps): bump @mdn/browser-compat-data from 8.1.8 to 8.1.9 in the data group ([#3517](https://github.com/openwebdocs/mdn-bcd-collector/pull/3517))
+- build(deps-dev): bump the dev group with 3 updates ([#3515](https://github.com/openwebdocs/mdn-bcd-collector/pull/3515))
+- Move constraint tests to work on applyConstraints ([#3514](https://github.com/openwebdocs/mdn-bcd-collector/pull/3514))
+- Add overlay value to overflow properties ([#3512](https://github.com/openwebdocs/mdn-bcd-collector/pull/3512))
+- build(deps): bump fast-xml-parser from 5.7.1 to 5.12.0 ([#3511](https://github.com/openwebdocs/mdn-bcd-collector/pull/3511))
+- build(deps): bump the dev group with 3 updates ([#3510](https://github.com/openwebdocs/mdn-bcd-collector/pull/3510))
+- build(deps-dev): bump the dev group with 3 updates ([#3509](https://github.com/openwebdocs/mdn-bcd-collector/pull/3509))
+- build(deps): bump the dev group with 2 updates ([#3508](https://github.com/openwebdocs/mdn-bcd-collector/pull/3508))
+- build(deps-dev): bump the dev group with 2 updates ([#3507](https://github.com/openwebdocs/mdn-bcd-collector/pull/3507))
+- test(api): cover getSupportedConstraints result properties ([#3391](https://github.com/openwebdocs/mdn-bcd-collector/pull/3391))
+- test(api): cover ShadowRoot slotAssignment values ([#3397](https://github.com/openwebdocs/mdn-bcd-collector/pull/3397))
+- test(api): cover PerformanceObserver.observe options ([#3400](https://github.com/openwebdocs/mdn-bcd-collector/pull/3400))
+- build(deps): bump zizmorcore/zizmor-action from 0.8.0 to 0.8.1 ([#3506](https://github.com/openwebdocs/mdn-bcd-collector/pull/3506))
+- test(api): cover WGSL language extensions ([#3398](https://github.com/openwebdocs/mdn-bcd-collector/pull/3398))
+- Fix Iterator() ctor test ([#3505](https://github.com/openwebdocs/mdn-bcd-collector/pull/3505))
+- build(deps-dev): bump eslint-plugin-jsdoc from 65.4.2 to 65.4.3 in the dev group ([#3504](https://github.com/openwebdocs/mdn-bcd-collector/pull/3504))
+- build(deps-dev): bump @babel/core from 8.0.10 to 8.1.0 in the dev group ([#3503](https://github.com/openwebdocs/mdn-bcd-collector/pull/3503))
+- build(deps): bump @mdn/browser-compat-data from 8.1.7 to 8.1.8 in the data group ([#3502](https://github.com/openwebdocs/mdn-bcd-collector/pull/3502))
+- build(deps-dev): bump follow-redirects from 1.16.1 to 1.16.2 ([#3501](https://github.com/openwebdocs/mdn-bcd-collector/pull/3501))
+- build(deps-dev): bump the dev group with 3 updates ([#3500](https://github.com/openwebdocs/mdn-bcd-collector/pull/3500))
+- build(deps-dev): bump the dev group across 1 directory with 4 updates ([#3499](https://github.com/openwebdocs/mdn-bcd-collector/pull/3499))
+- build(deps-dev): bump minimatch from 10.2.6 to 11.0.2 in the dev group ([#3497](https://github.com/openwebdocs/mdn-bcd-collector/pull/3497))
+- build(deps-dev): bump typescript-eslint from 8.72.0 to 8.72.1 in the dev group ([#3496](https://github.com/openwebdocs/mdn-bcd-collector/pull/3496))
+- build(deps-dev): bump undici from 7.30.0 to 7.30.1 ([#3495](https://github.com/openwebdocs/mdn-bcd-collector/pull/3495))
+- build(deps): bump body-parser from 2.3.0 to 2.4.0 ([#3494](https://github.com/openwebdocs/mdn-bcd-collector/pull/3494))
+- build(deps-dev): bump the dev group with 2 updates ([#3493](https://github.com/openwebdocs/mdn-bcd-collector/pull/3493))
+- build(deps): bump zizmorcore/zizmor-action from 0.7.1 to 0.8.0 ([#3492](https://github.com/openwebdocs/mdn-bcd-collector/pull/3492))
+- build(deps-dev): bump eslint-plugin-jsdoc from 65.4.1 to 65.4.2 in the dev group ([#3491](https://github.com/openwebdocs/mdn-bcd-collector/pull/3491))
+
+### Statistics
+
+- Total BCD keys: 20968
+- Testable BCD keys: 17049 (81.31%)
+- Testable BCD keys not in Collector: 1957 (11.48%)
+- Total Collector keys: 17488
+- Collector keys in BCD: 15092 (86.30%)
+- Collector keys not in BCD: 2396 (13.70%)
+
 ## v10.21.1
 
 Released October 23, 2026
