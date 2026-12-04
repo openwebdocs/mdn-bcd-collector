@@ -41,6 +41,11 @@
     </div>
     <br>
     <div id="flags-box">
+      <datalist id="flags">
+        <% flags.forEach(function(flag) { %>
+          <option value="<%- flag %>"></option>
+        <% }); %>
+      </datalist>
       <fieldset name="flags" >
         <legend><span class="mdi mdi-flag"></span> Enabled flags</legend>
         <fieldset id="flag1" name="flag1" disabled>
@@ -51,7 +56,7 @@
           <label for="runtime_flag1">Runtime flag</label>
           <br>
           <label for="flag1_name">Name</label>:
-          <input type="text" id="flag1_name" name="flag1_name" required>
+          <input type="text" id="flag1_name" name="flag1_name" list="flags" required>
           <br>
           <label for="flag1_value_to_set">Value to set</label>:
           <input type="text" id="flag1_value_to_set" name="flag1_value_to_set" value="Enabled">
@@ -65,7 +70,7 @@
           <label for="runtime_flag2">Runtime flag</label>
           <br>
           <label for="flag2_name">Name</label>:
-          <input type="text" id="flag2_name" name="flag2_name" required>
+          <input type="text" id="flag2_name" name="flag2_name" list="flags" required>
           <br>
           <label for="flag2_value_to_set">Value to set</label>:
           <input type="text" id="flag2_value_to_set" name="flag2_value_to_set" value="Enabled">
