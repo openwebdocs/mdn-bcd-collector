@@ -36,6 +36,9 @@ type RequestWithSession = Request & {
 const browserExtensions = await fs.readJson(
   new URL("./browser-extensions.json", import.meta.url),
 );
+const flagList = await fs.readJson(
+  new URL("./custom/flags.json", import.meta.url),
+);
 /* node:coverage enable */
 
 const secrets = await getSecrets();
@@ -245,6 +248,8 @@ app.get("/eventstream", (req: Request, res: Response) => {
 app.get("/", (req: Request, res: Response) => {
   res.render("index", {
     tests: tests.listEndpoints(),
+    // Only suggest flags for the current browser or suggest none
+    flags: flagList[res.locals.browser.browser.id] || [],
     selenium: req.query.selenium,
     ignore: req.query.ignore,
   });
