@@ -141,24 +141,6 @@ partial interface HTMLMediaElement {
   object mozGetMetadata();
 };
 
-// https://www.w3.org/TR/html51/interactive-elements.html#htmlmenuelement-htmlmenuelement
-partial interface HTMLMenuElement {
-  attribute DOMString type;
-  attribute DOMString label;
-};
-
-// https://www.w3.org/TR/html51/interactive-elements.html#htmlmenuitemelement-htmlmenuitemelement
-[Exposed=Window]
-interface HTMLMenuItemElement : HTMLElement {
-  attribute DOMString type;
-  attribute DOMString label;
-  attribute DOMString icon;
-  attribute boolean disabled;
-  attribute boolean checked;
-  attribute DOMString radiogroup;
-  attribute boolean default;
-};
-
 [Exposed=Window]
 interface HTMLShadowElement : HTMLElement {
   NodeList getDistributedNodes();
