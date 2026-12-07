@@ -3028,12 +3028,6 @@ api:
             instance.pause();
           });
           return !!value && 'then' in value;
-  HTMLMenuElement:
-    __base: var instance = document.createElement('menu');
-    __test: return bcd.testObjectName(instance, 'HTMLMenuElement');
-  HTMLMenuItemElement:
-    __base: var instance = document.createElement('menuitem');
-    __test: return bcd.testObjectName(instance, 'HTMLMenuItemElement');
   HTMLMetaElement:
     __base: var instance = document.createElement('meta');
     __test: return bcd.testObjectName(instance, 'HTMLMetaElement');
