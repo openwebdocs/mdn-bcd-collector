@@ -41,7 +41,7 @@
     "release-stats": "tsx ./scripts/release-stats.ts"
   },
   "dependencies": {
-    "@google-cloud/logging-winston": "7.3.0",
+    "@google-cloud/logging-winston": "7.4.0",
     "@google-cloud/storage": "9.0.0",
     "@mdi/font": "7.4.47",
     "@mdn/browser-compat-data": "8.1.12",
@@ -61,10 +61,10 @@
     "jsonc-parser": "^3.3.1",
     "slugify": "1.6.9",
     "tsx": "^4.23.15",
-    "ua-parser-js": "2.0.10",
+    "ua-parser-js": "2.0.11",
     "wasm-feature-detect": "^1.10.1",
     "winston": "3.19.0",
-    "yargs": "18.2.0"
+    "yargs": "18.2.1"
   },
   "devDependencies": {
     "@babel/core": "8.1.5",
@@ -90,7 +90,7 @@
     "enquirer": "2.4.1",
     "es-scraper": "^0.0.13",
     "eslint": "10.16.0",
-    "eslint-plugin-jsdoc": "^65.7.3",
+    "eslint-plugin-jsdoc": "^65.7.5",
     "eslint-plugin-prefer-arrow": "1.2.3",
     "eslint-plugin-unicorn": "^80.0.0",
     "fdir": "6.5.0",
@@ -98,13 +98,13 @@
     "globals": "^17.15.0",
     "json3": "3.3.3",
     "listr2": "11.4.1",
-    "minimatch": "11.0.10",
+    "minimatch": "11.0.11",
     "nodemon": "3.1.14",
     "prettier": "3.10.2",
     "puppeteer": "26.0.0",
     "selenium-webdriver": "4.54.0",
     "typescript": "6.0.3",
-    "typescript-eslint": "~8.74.0",
+    "typescript-eslint": "~8.75.0",
     "webidl2": "24.5.0",
     "yaml": "2.9.1"
   },
