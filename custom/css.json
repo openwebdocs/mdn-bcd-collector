@@ -1207,7 +1207,10 @@
     "image": {
       "syntax": "<image>",
       "property": "background-image",
-      "value": "url('https://collector.openwebdocs.org/')"
+      "value": "url('https://collector.openwebdocs.org/')",
+      "additionalValues": {
+        "image": "image(red)"
+      }
     },
     "integer": {
       "syntax": "<integer>",
