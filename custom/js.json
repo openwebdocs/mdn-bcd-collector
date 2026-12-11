@@ -746,6 +746,7 @@
   },
   "regular_expressions": {
     "backreference": "/(b)\\1/i",
+    "buffer_boundary_assertion": "/\\Afoo\\z|bar\\Z/u",
     "capturing_group": "/(b)/i",
     "character_class": "/[abc]/i",
     "character_class_escape": "/\\d/i",
