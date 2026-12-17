@@ -1,0 +1,8 @@
+// See https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/timing/performance_resource_timing.idl
+
+// Now non-standard https://github.com/w3c/resource-timing/pull/441
+
+partial interface PerformanceResourceTiming {
+  readonly attribute DOMString workerMatchedRouterSource;
+  readonly attribute DOMString workerFinalRouterSource;
+};
