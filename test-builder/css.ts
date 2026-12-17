@@ -1,6 +1,7 @@
 import {definitionSyntax as cssSyntaxParser} from "css-tree";
 
 import {getCustomTest, compileTest} from "./common.js";
+import {getAutoTypeTests} from "./css-types.js";
 
 const ignoredSpecs = [
   "https://compat.spec.whatwg.org/", // The Compatibility Standard contains legacy prefixed aliases for properties, ignore
@@ -597,11 +598,13 @@ const buildSelectorTests = async (specCSS, customCSS) => {
 };
 
 /**
- * Builds tests for CSS types based on the provided customCSS.
+ * Builds tests for CSS types based on the provided specCSS and customCSS.
+ * @param specCSS - The specification CSS data.
  * @param customCSS - The custom CSS data.
+ * @param bcdTypes - Optional filter: the BCD identifiers (without "css.types.") of the types to generate tests for from Webref.
  * @returns - The tests for CSS types.
  */
-const buildTypeTests = async (customCSS) => {
+const buildTypeTests = async (specCSS, customCSS, bcdTypes?: Set<string>) => {
   const tests = {};
 
   for (const [type, typeData] of Object.entries(customCSS.types) as any[]) {
@@ -642,7 +645,46 @@ const buildTypeTests = async (customCSS) => {
     }
   }
 
-  return tests;
+  // Generate tests from Webref for the types and values which don't have
+  // a test defined in custom/css.json
+  for (const [key, hosts] of getAutoTypeTests(
+    specCSS,
+    ignoredSpecs,
+    bcdTypes,
+  ).entries()) {
+    const ident = `css.types.${key}`;
+    if (ident in tests) {
+      continue;
+    }
+    const customTest = await getCustomTest(ident, "css.types", true);
+    // The type is supported if any supported host property accepts the
+    // value. If no host property is supported, the result is unknown.
+    const code = `(function () {
+  var hosts = ${JSON.stringify(hosts.map(({property, value}) => [property, value]))};
+  var hostSupported = false;
+  for (var i = 0; i < hosts.length; i++) {
+    if (!bcd.testCSSProperty(hosts[i][0]).result) {
+      continue;
+    }
+    hostSupported = true;
+    var result = bcd.testCSSProperty(hosts[i][0], hosts[i][1]);
+    if (result.result) {
+      return result;
+    }
+  }
+  return hostSupported
+    ? {result: false, message: "No host property accepts the value"}
+    : {result: null, message: "No host property is supported"};
+})()`;
+    tests[ident] = compileTest({
+      raw: {code: customTest.test || code},
+      exposure: ["Window"],
+    });
+  }
+
+  return Object.fromEntries(
+    Object.entries(tests).sort(([a], [b]) => a.localeCompare(b)),
+  );
 };
 
 /**
@@ -713,14 +755,15 @@ const buildAtRuleTests = async (specCSS, customCSS) => {
  * Builds tests for CSS features based on the provided specCSS and customCSS.
  * @param specCSS - The specification CSS data.
  * @param customCSS - The custom CSS data.
+ * @param bcdTypes - Optional filter: the BCD identifiers (without "css.types.") of the types to generate tests for from Webref.
  * @returns - The tests for CSS features.
  */
-const build = async (specCSS, customCSS) => {
+const build = async (specCSS, customCSS, bcdTypes?: Set<string>) => {
   const tests = {};
 
   Object.assign(tests, await buildPropertyTests(specCSS, customCSS));
   Object.assign(tests, await buildSelectorTests(specCSS, customCSS));
-  Object.assign(tests, await buildTypeTests(customCSS));
+  Object.assign(tests, await buildTypeTests(specCSS, customCSS, bcdTypes));
   Object.assign(tests, await buildAtRuleTests(specCSS, customCSS));
 
   return tests;
