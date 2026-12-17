@@ -1,3 +1,4 @@
+import bcd from "@mdn/browser-compat-data" with {type: "json"};
 import esMain from "es-main";
 import fs from "fs-extra";
 import idl from "@webref/idl";
@@ -28,6 +29,25 @@ const customJS = await fs.readJson(
   new URL("../custom/js.json", import.meta.url),
 );
 
+/**
+ * Get the identifiers of all the CSS types in BCD.
+ * @returns The identifiers, without the "css.types." prefix.
+ */
+const getBCDTypes = (): Set<string> => {
+  const keys = new Set<string>();
+  const walk = (data, path: string[]) => {
+    for (const [key, value] of Object.entries(data)) {
+      if (key === "__compat" || !value || typeof value !== "object") {
+        continue;
+      }
+      keys.add([...path, key].join("."));
+      walk(value, [...path, key]);
+    }
+  };
+  walk(bcd.css.types, []);
+  return keys;
+};
+
 /* node:coverage disable */
 /**
  * Builds the tests.
@@ -44,7 +64,7 @@ const build = async () => {
       __resources: customTests.__resources,
     },
     await buildAPI(specIDLs, customIDL, specElements),
-    await buildCSS(specCSS, customCSS),
+    await buildCSS(specCSS, customCSS, getBCDTypes()),
     await buildElements(specElements, customElements),
     await buildJS(specJS, customJS),
     await buildWasm(wasmFeatures),

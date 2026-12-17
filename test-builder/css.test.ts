@@ -279,4 +279,116 @@ describe("build (CSS)", () => {
       error,
     ]);
   });
+
+  describe("types generated from Webref", () => {
+    const webrefCSS = {
+      properties: [
+        {
+          name: "corner-shape",
+          href: "https://foo.bar",
+          syntax: "<corner-shape-value>{1,4}",
+        },
+        {
+          name: "background-image",
+          href: "https://foo.bar",
+          syntax: "<bg-image>#",
+        },
+      ],
+      selectors: [],
+      types: [
+        {
+          name: "corner-shape-value",
+          href: "https://foo.bar",
+          syntax: "round | bevel | <superellipse()>",
+        },
+        {name: "bg-image", href: "https://foo.bar", syntax: "none | <image>"},
+        {
+          name: "image",
+          href: "https://foo.bar",
+          syntax: "<url> | <gradient>",
+        },
+        {
+          name: "gradient",
+          href: "https://foo.bar",
+          syntax: "<linear-gradient()>",
+        },
+      ],
+      functions: [
+        {
+          name: "superellipse()",
+          href: "https://foo.bar",
+          syntax: "superellipse( <number> | infinity )",
+        },
+        {
+          name: "linear-gradient()",
+          href: "https://foo.bar",
+          syntax: "linear-gradient( [ <angle> , ]? <color># )",
+        },
+      ],
+      atrules: [],
+    };
+    const customCSS = {
+      properties: {},
+      selectors: {},
+      types: {},
+      "at-rules": {},
+    };
+    const getHosts = (test) =>
+      JSON.parse(test.code.match(/var hosts = (.*);/)[1]);
+
+    it("generates tests for types and their values", async () => {
+      const tests = await build(webrefCSS, customCSS);
+
+      assert.deepEqual(getHosts(tests["css.types.corner-shape-value"]), [
+        ["corner-shape", "round"],
+      ]);
+      assert.deepEqual(getHosts(tests["css.types.corner-shape-value.bevel"]), [
+        ["corner-shape", "bevel"],
+      ]);
+      assert.deepEqual(getHosts(tests["css.types.superellipse"]), [
+        ["corner-shape", "superellipse(1)"],
+      ]);
+      assert.deepEqual(getHosts(tests["css.types.gradient.linear-gradient"]), [
+        ["background-image", "linear-gradient(red)"],
+      ]);
+    });
+
+    it("returns null if no host property is supported", async () => {
+      const tests = await build(webrefCSS, customCSS);
+      const bcd = {
+        testCSSProperty: (name: string, value?: string) => ({
+          result: name === "corner-shape" && value === undefined ? false : true,
+        }),
+      };
+      const run = (code: string) => new Function("bcd", `return ${code}`)(bcd);
+
+      assert.equal(
+        run(tests["css.types.corner-shape-value"].code).result,
+        null,
+      );
+    });
+
+    it("prefers custom/css.json and filters by BCD identifiers", async () => {
+      const tests = await build(
+        webrefCSS,
+        {
+          ...customCSS,
+          types: {
+            "corner-shape-value": {property: "corner-shape", value: "scoop"},
+          },
+        },
+        new Set(["corner-shape-value", "corner-shape-value.bevel"]),
+      );
+
+      assert.equal(
+        tests["css.types.corner-shape-value"].code,
+        'bcd.testCSSProperty("corner-shape", "scoop")',
+      );
+      assert.deepEqual(getHosts(tests["css.types.corner-shape-value.bevel"]), [
+        ["corner-shape", "bevel"],
+      ]);
+      assert.equal(tests["css.types.corner-shape-value.round"], undefined);
+      assert.equal(tests["css.types.superellipse"], undefined);
+    });
+  });
 });
